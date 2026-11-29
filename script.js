@@ -1,346 +1,526 @@
-
-// ======================================
-// JJ ESPORTES - JAVASCRIPT
-// ======================================
-
-// CARRINHO
-
-let carrinho = [];
-
-const modalCarrinho = document.getElementById("modalCarrinho");
-const abrirCarrinho = document.getElementById("abrirCarrinho");
-const fecharCarrinho = document.getElementById("fecharCarrinho");
-const itensCarrinho = document.getElementById("itensCarrinho");
-const contadorCarrinho = document.getElementById("contadorCarrinho");
-const totalElemento = document.getElementById("total");
-
-function formatarPreco(valor) {
-    return valor.toLocaleString("pt-BR", {
-            style: "currency",
-                    currency: "BRL"
-                        });
-                        }
-
-                        function adicionarAoCarrinho(nome, preco) {
-                            const produtoExistente = carrinho.find(item => item.nome === nome);
-
-                                if (produtoExistente) {
-                                        produtoExistente.quantidade++;
-                                            } else {
-                                                    carrinho.push({
-                                                                nome: nome,
-                                                                            preco: preco,
-                                                                                        quantidade: 1
-                                                                                                });
-                                                                                                    }
-
-                                                                                                        atualizarCarrinho();
-                                                                                                        }
-
-                                                                                                        function atualizarCarrinho() {
-                                                                                                            itensCarrinho.innerHTML = "";
-
-                                                                                                                if (carrinho.length === 0) {
-                                                                                                                        itensCarrinho.innerHTML = "<p>Seu carrinho está vazio.</p>";
-                                                                                                                            }
-
-                                                                                                                                let total = 0;
-                                                                                                                                    let quantidadeTotal = 0;
-
-                                                                                                                                        carrinho.forEach((item, indice) => {
-                                                                                                                                                const subtotal = item.preco * item.quantidade;
-
-                                                                                                                                                        total += subtotal;
-                                                                                                                                                                quantidadeTotal += item.quantidade;
-
-                                                                                                                                                                        const div = document.createElement("div");
-                                                                                                                                                                                div.className = "item-carrinho";
-
-                                                                                                                                                                                        const informacoes = document.createElement("div");
-
-                                                                                                                                                                                                const nome = document.createElement("strong");
-                                                                                                                                                                                                        nome.textContent = item.nome;
-
-                                                                                                                                                                                                                const preco = document.createElement("small");
-                                                                                                                                                                                                                        preco.textContent = formatarPreco(item.preco);
-
-                                                                                                                                                                                                                                informacoes.append(nome, preco);
-
-                                                                                                                                                                                                                                        const controles = document.createElement("div");
-                                                                                                                                                                                                                                                controles.className = "controles-item";
-
-                                                                                                                                                                                                                                                        const diminuir = document.createElement("button");
-                                                                                                                                                                                                                                                                diminuir.textContent = "−";
-                                                                                                                                                                                                                                                                        diminuir.setAttribute("aria-label", "Diminuir quantidade");
-                                                                                                                                                                                                                                                                                diminuir.addEventListener("click", () => alterarQuantidade(indice, -1));
-
-                                                                                                                                                                                                                                                                                        const quantidade = document.createElement("span");
-                                                                                                                                                                                                                                                                                                quantidade.textContent = item.quantidade;
-
-                                                                                                                                                                                                                                                                                                        const aumentar = document.createElement("button");
-                                                                                                                                                                                                                                                                                                                aumentar.textContent = "+";
-                                                                                                                                                                                                                                                                                                                        aumentar.setAttribute("aria-label", "Aumentar quantidade");
-                                                                                                                                                                                                                                                                                                                                aumentar.addEventListener("click", () => alterarQuantidade(indice, 1));
-
-                                                                                                                                                                                                                                                                                                                                        const remover = document.createElement("button");
-                                                                                                                                                                                                                                                                                                                                                remover.textContent = "✕";
-                                                                                                                                                                                                                                                                                                                                                        remover.className = "remover-item";
-                                                                                                                                                                                                                                                                                                                                                                remover.setAttribute("aria-label", "Remover produto");
-                                                                                                                                                                                                                                                                                                                                                                        remover.addEventListener("click", () => removerProduto(indice));
-
-                                                                                                                                                                                                                                                                                                                                                                                controles.append(diminuir, quantidade, aumentar, remover);
-                                                                                                                                                                                                                                                                                                                                                                                        div.append(informacoes, controles);
-                                                                                                                                                                                                                                                                                                                                                                                                itensCarrinho.appendChild(div);
-                                                                                                                                                                                                                                                                                                                                                                                                    });
-
-                                                                                                                                                                                                                                                                                                                                                                                                        contadorCarrinho.textContent = quantidadeTotal;
-                                                                                                                                                                                                                                                                                                                                                                                                            totalElemento.textContent = formatarPreco(total);
-                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                            function alterarQuantidade(indice, valor) {
-                                                                                                                                                                                                                                                                                                                                                                                                                carrinho[indice].quantidade += valor;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                    if (carrinho[indice].quantidade <= 0) {
-                                                                                                                                                                                                                                                                                                                                                                                                                            carrinho.splice(indice, 1);
-                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                    atualizarCarrinho();
-                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                    function removerProduto(indice) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                        carrinho.splice(indice, 1);
-                                                                                                                                                                                                                                                                                                                                                                                                                                            atualizarCarrinho();
-                                                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                            // BOTÕES DE ADICIONAR
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                            document.querySelectorAll(".botao-adicionar").forEach(botao => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                botao.addEventListener("click", () => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                        const nome = botao.dataset.nome;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                const preco = Number(botao.dataset.preco);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                        adicionarAoCarrinho(nome, preco);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                const textoOriginal = botao.textContent;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        botao.textContent = "Adicionado! ✓";
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                setTimeout(() => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            botao.textContent = textoOriginal;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }, 1200);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        });
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        // ABRIR E FECHAR CARRINHO
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        abrirCarrinho.addEventListener("click", () => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            modalCarrinho.showModal();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            fecharCarrinho.addEventListener("click", () => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                modalCarrinho.close();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                modalCarrinho.addEventListener("click", evento => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    if (evento.target === modalCarrinho) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            modalCarrinho.close();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // FINALIZAR PEDIDO
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                document.getElementById("finalizar").addEventListener("click", () => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    if (carrinho.length === 0) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            alert("Seu carrinho está vazio!");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    return;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            let mensagem = "Olá! Gostaria de fazer um pedido na JJ ESPORTES:\n\n";
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                carrinho.forEach(item => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        mensagem += `${item.quantidade}x ${item.nome} - ${formatarPreco(item.preco * item.quantidade)}\n`;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                const total = carrinho.reduce((soma, item) => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        return soma + item.preco * item.quantidade;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }, 0);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                mensagem += `\nTotal: ${formatarPreco(total)}`;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const link = "https://wa.me/?text=" + encodeURIComponent(mensagem);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        window.open(link, "_blank");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        // PESQUISA DE PRODUTOS
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        const campoBusca = document.getElementById("busca");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        const produtos = document.querySelectorAll(".produto");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        const mensagemVazia = document.getElementById("mensagemVazia");
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        let categoriaSelecionada = "Todos";
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        function filtrarProdutos() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const pesquisa = campoBusca.value.toLowerCase().trim();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                let encontrados = 0;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    produtos.forEach(produto => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const nome = produto.querySelector("h3").textContent.toLowerCase();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const categoria = produto.dataset.categoria;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const combinaPesquisa = nome.includes(pesquisa);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const combinaCategoria =
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                categoriaSelecionada === "Todos" ||
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            categoria === categoriaSelecionada;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const mostrar = combinaPesquisa && combinaCategoria;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            produto.hidden = !mostrar;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    if (mostrar) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                encontrados++;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                mensagemVazia.hidden = encontrados > 0;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                campoBusca.addEventListener("input", filtrarProdutos);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // FILTRO DE CATEGORIAS
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                const botoesCategoria = document.querySelectorAll(".categoria");
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                botoesCategoria.forEach(botao => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    botao.addEventListener("click", () => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            botoesCategoria.forEach(item => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        item.classList.remove("ativa");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        botao.classList.add("ativa");
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                categoriaSelecionada = botao.dataset.categoria;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        filtrarProdutos();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            });
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            // FORMULÁRIO DE CONTATO
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const formContato = document.getElementById("formContato");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const retorno = document.getElementById("retorno");
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            formContato.addEventListener("submit", evento => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                evento.preventDefault();
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const nome = document.getElementById("nome").value.trim();
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        retorno.textContent =
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                `Obrigado pelo contato, ${nome}! Esta é uma demonstração do formulário.`;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    formContato.reset();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // ======================================
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // ACESSIBILIDADE POR ATALHOS DO TECLADO
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // ======================================
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    let tamanhoFonte = 16;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function lerPagina() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        if (!("speechSynthesis" in window)) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                alert("Seu navegador não oferece leitura por voz.");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        return;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                window.speechSynthesis.cancel();
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const texto = document.getElementById("conteudo").innerText;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        const fala = new SpeechSynthesisUtterance(texto);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            fala.lang = "pt-BR";
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                fala.rate = 1;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    window.speechSynthesis.speak(fala);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function pararLeitura() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        if ("speechSynthesis" in window) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                window.speechSynthesis.cancel();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function aumentarFonte() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        tamanhoFonte = Math.min(tamanhoFonte + 2, 28);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            document.documentElement.style.setProperty(
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    "--fonte-base",
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            tamanhoFonte + "px"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                );
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                function diminuirFonte() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    tamanhoFonte = Math.max(tamanhoFonte - 2, 12);
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        document.documentElement.style.setProperty(
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                "--fonte-base",
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        tamanhoFonte + "px"
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            );
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            function alternarContraste() {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                document.body.classList.toggle("alto-contraste");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // ATALHOS:
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // ALT + L = iniciar leitura
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // ALT + P = parar leitura
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // ALT + SETA PARA CIMA = aumentar fonte
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // ALT + SETA PARA BAIXO = diminuir fonte
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                // ALT + C = ativar/desativar contraste
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                document.addEventListener("keydown", evento => {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    if (!evento.altKey || evento.ctrlKey || evento.metaKey) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            return;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    const elemento = evento.target;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        const digitando =
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                elemento.matches("input, textarea, select") ||
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        elemento.isContentEditable;
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            if (digitando) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    return;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            const tecla = evento.key.toLowerCase();
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                if (tecla === "l") {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        evento.preventDefault();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                lerPagina();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        if (tecla === "p") {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                evento.preventDefault();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        pararLeitura();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                if (tecla === "arrowup") {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        evento.preventDefault();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                aumentarFonte();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        if (tecla === "arrowdown") {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                evento.preventDefault();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        diminuirFonte();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                if (tecla === "c") {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        evento.preventDefault();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                alternarContraste();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    });
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    // INICIALIZAÇÃO
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    atualizarCarrinho();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+const produtos = [
+    {nome:"Bola de vôlei",cat:"Vôlei",preco:129.90},
+    {nome:"Joelheira de vôlei",cat:"Vôlei",preco:59.90},
+    {nome:"Tênis de vôlei",cat:"Vôlei",preco:289.90},
+    {nome:"Manguito esportivo",cat:"Vôlei",preco:39.90},
+    {nome:"Rede de vôlei",cat:"Vôlei",preco:249.90},
+  
+    {nome:"Bola de vôlei de praia",cat:"Vôlei de praia",preco:149.90},
+    {nome:"Óculos esportivos",cat:"Vôlei de praia",preco:49.90},
+    {nome:"Boné esportivo",cat:"Vôlei de praia",preco:59.90},
+    {nome:"Bolsa esportiva",cat:"Vôlei de praia",preco:119.90},
+    {nome:"Toalha esportiva",cat:"Vôlei de praia",preco:39.90},
+  
+    {nome:"Bola de basquete",cat:"Basquete",preco:119.90},
+    {nome:"Tênis de basquete",cat:"Basquete",preco:329.90},
+    {nome:"Munhequeira",cat:"Basquete",preco:29.90},
+    {nome:"Bomba para bola",cat:"Basquete",preco:34.90},
+    {nome:"Tabela de basquete",cat:"Basquete",preco:399.90},
+  
+    {nome:"Bola de futebol",cat:"Futebol",preco:119.90},
+    {nome:"Chuteira",cat:"Futebol",preco:259.90},
+    {nome:"Caneleira",cat:"Futebol",preco:39.90},
+    {nome:"Luva de goleiro",cat:"Futebol",preco:99.90},
+    {nome:"Meião esportivo",cat:"Futebol",preco:34.90},
+  
+    {nome:"Halteres",cat:"Academia",preco:89.90},
+    {nome:"Colchonete",cat:"Academia",preco:69.90},
+    {nome:"Elástico de resistência",cat:"Academia",preco:39.90},
+    {nome:"Corda de pular",cat:"Academia",preco:29.90},
+    {nome:"Luvas de treino",cat:"Academia",preco:49.90},
+  
+    {nome:"Tênis de corrida",cat:"Corrida",preco:249.90},
+    {nome:"Garrafa esportiva",cat:"Corrida",preco:39.90},
+    {nome:"Boné de corrida",cat:"Corrida",preco:54.90},
+    {nome:"Cinto de hidratação",cat:"Corrida",preco:89.90},
+    {nome:"Meias de corrida",cat:"Corrida",preco:29.90},
+  
+    {nome:"Óculos de natação",cat:"Natação",preco:49.90},
+    {nome:"Touca de natação",cat:"Natação",preco:24.90},
+    {nome:"Prancha de natação",cat:"Natação",preco:59.90},
+    {nome:"Nadadeiras",cat:"Natação",preco:89.90},
+    {nome:"Maiô esportivo",cat:"Natação",preco:119.90},
+  
+    {nome:"Capacete de ciclismo",cat:"Ciclismo",preco:159.90},
+    {nome:"Luva de ciclismo",cat:"Ciclismo",preco:49.90},
+    {nome:"Garrafa para bicicleta",cat:"Ciclismo",preco:34.90},
+    {nome:"Bomba de bicicleta",cat:"Ciclismo",preco:69.90},
+    {nome:"Luz para bicicleta",cat:"Ciclismo",preco:44.90},
+  
+    {nome:"Bola de handebol",cat:"Handebol",preco:109.90},
+    {nome:"Joelheira de handebol",cat:"Handebol",preco:54.90},
+    {nome:"Tênis de handebol",cat:"Handebol",preco:279.90},
+    {nome:"Resina para handebol",cat:"Handebol",preco:39.90},
+    {nome:"Bolsa para bola",cat:"Handebol",preco:69.90},
+  
+    {nome:"Raquete de tênis de mesa",cat:"Tênis de mesa",preco:79.90},
+    {nome:"Bolinhas de tênis de mesa",cat:"Tênis de mesa",preco:24.90},
+    {nome:"Rede de tênis de mesa",cat:"Tênis de mesa",preco:39.90},
+    {nome:"Mesa de tênis de mesa",cat:"Tênis de mesa",preco:899.90},
+    {nome:"Capa para raquete",cat:"Tênis de mesa",preco:34.90}
+  ];
+  
+  const textos = {
+    pt: {
+      tagline:"Sua paixão pelo esporte começa aqui!",
+      welcomeTitle:"SEJA BEM-VINDO(A) À JJ ESPORTES!",
+      welcomeText:"O esporte nos conecta. Encontre aqui o que você precisa para ir mais longe!",
+      aboutTitle:"Sobre a JJ ESPORTES",
+      aboutText:"A JJ ESPORTES nasceu para aproximar pessoas do esporte, oferecendo produtos para diferentes modalidades. Nosso objetivo é incentivar o movimento, a saúde, a inclusão e a paixão por praticar esportes.",
+      accessTitle:"Acessibilidade e inclusão",
+      accessText:"Nosso site oferece navegação pelo teclado, leitura por voz, ajustes de fonte, contraste e modo confortável.",
+      welcomeEnd:"Equipamentos, qualidade e paixão pelo esporte!",
+      enterStore:"ENTRAR NA LOJA",
+      heroTitle:"ENCONTRE SEU ESPORTE!",
+      heroText:"Os melhores equipamentos para acompanhar sua jornada.",
+      accessTools:"Ferramentas de acessibilidade",
+      search:"🔎 Pesquise um produto...",
+      categories:"Modalidades esportivas",
+      products:"Nossos 50 produtos",
+      cart:"Meu carrinho",
+      empty:"Seu carrinho está vazio.",
+      total:"Total:",
+      checkout:"Finalizar pedido pelo WhatsApp",
+      clear:"Limpar carrinho",
+      add:"Adicionar ao carrinho",
+      remove:"Remover",
+      noResults:"Nenhum produto encontrado.",
+      footer:"Esporte, inclusão e paixão!",
+      all:"Todos",
+      low:"Menor preço",
+      high:"Maior preço",
+      name:"Nome"
+    },
+  
+    en: {
+      tagline:"Your passion for sports starts here!",
+      welcomeTitle:"WELCOME TO JJ SPORTS!",
+      welcomeText:"Sports bring us together. Find what you need to go further!",
+      aboutTitle:"About JJ SPORTS",
+      aboutText:"JJ SPORTS brings people closer to sports with products for different activities. Our goal is to encourage movement, health and inclusion.",
+      accessTitle:"Accessibility and inclusion",
+      accessText:"Our site offers keyboard navigation, voice reading, text size adjustments and contrast.",
+      welcomeEnd:"Equipment, quality and passion for sports!",
+      enterStore:"ENTER STORE",
+      heroTitle:"FIND YOUR SPORT!",
+      heroText:"The best equipment for your journey.",
+      accessTools:"Accessibility tools",
+      search:"🔎 Search for a product...",
+      categories:"Sports categories",
+      products:"Our 50 products",
+      cart:"My cart",
+      empty:"Your cart is empty.",
+      total:"Total:",
+      checkout:"Checkout via WhatsApp",
+      clear:"Clear cart",
+      add:"Add to cart",
+      remove:"Remove",
+      noResults:"No products found.",
+      footer:"Sports, inclusion and passion!",
+      all:"All",
+      low:"Lowest price",
+      high:"Highest price",
+      name:"Name"
+    },
+  
+    es: {
+      tagline:"¡Tu pasión por el deporte comienza aquí!",
+      welcomeTitle:"¡BIENVENIDO(A) A JJ DEPORTES!",
+      welcomeText:"El deporte nos conecta. ¡Encuentra lo que necesitas para llegar más lejos!",
+      aboutTitle:"Sobre JJ DEPORTES",
+      aboutText:"JJ DEPORTES acerca a las personas al deporte y ofrece productos para diferentes modalidades.",
+      accessTitle:"Accesibilidad e inclusión",
+      accessText:"Nuestro sitio ofrece navegación con teclado, lectura por voz y ajustes de texto.",
+      welcomeEnd:"¡Equipamiento, calidad y pasión por el deporte!",
+      enterStore:"ENTRAR A LA TIENDA",
+      heroTitle:"¡ENCUENTRA TU DEPORTE!",
+      heroText:"Los mejores equipos para acompañar tu camino.",
+      accessTools:"Herramientas de accesibilidad",
+      search:"🔎 Buscar un producto...",
+      categories:"Modalidades deportivas",
+      products:"Nuestros 50 productos",
+      cart:"Mi carrito",
+      empty:"Tu carrito está vacío.",
+      total:"Total:",
+      checkout:"Finalizar pedido por WhatsApp",
+      clear:"Vaciar carrito",
+      add:"Añadir al carrito",
+      remove:"Quitar",
+      noResults:"No se encontraron productos.",
+      footer:"¡Deporte, inclusión y pasión!",
+      all:"Todos",
+      low:"Precio más bajo",
+      high:"Precio más alto",
+      name:"Nombre"
+    }
+  };
+  
+  let idiomaAtual = "pt";
+  let categoriaAtual = "Todos";
+  let carrinho = [];
+  let tamanhoFonte = 16;
+  
+  const $ = id => document.getElementById(id);
+  
+  function mudarIdioma(id) {
+    idiomaAtual = id;
+    const t = textos[id];
+  
+    document.documentElement.lang =
+      id === "en" ? "en" : id === "es" ? "es" : "pt-BR";
+  
+    const traducoes = {
+      tagline:"tagline",
+      welcomeTitle:"welcomeTitle",
+      welcomeText:"welcomeText",
+      aboutTitle:"aboutTitle",
+      aboutText:"aboutText",
+      accessTitle:"accessTitle",
+      accessText:"accessText",
+      welcomeEnd:"welcomeEnd",
+      enterStore:"enterStore",
+      heroTitle:"heroTitle",
+      heroText:"heroText",
+      accessTools:"accessTools",
+      categoriesTitle:"categories",
+      productsTitle:"products",
+      myCart:"cart",
+      total:"total",
+      checkout:"checkout",
+      clearCart:"clear",
+      footerText:"footer"
+    };
+  
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const chave = traducoes[el.dataset.i18n];
+      if (chave && t[chave]) el.textContent = t[chave];
+    });
+  
+    $("pesquisa").placeholder = t.search;
+    $("idioma").value = id;
+  
+    mostrarProdutos();
+    atualizarCarrinho();
+  }
+  
+  function entrar() {
+    $("welcome").hidden = true;
+    $("conteudo").hidden = false;
+    $("pesquisa").focus();
+    window.scrollTo(0, 0);
+  }
+  
+  function filtrar(cat, botao) {
+    categoriaAtual = cat;
+  
+    document.querySelectorAll(".categories button").forEach(b => {
+      b.classList.toggle("active", b === botao);
+    });
+  
+    mostrarProdutos();
+  }
+  
+  function mostrarProdutos() {
+    const busca = $("pesquisa").value.toLowerCase();
+    const ordem = $("ordem").value;
+  
+    let lista = produtos.map((p, i) => ({
+      ...p,
+      index: i
+    })).filter(p =>
+      (categoriaAtual === "Todos" || p.cat === categoriaAtual) &&
+      p.nome.toLowerCase().includes(busca)
+    );
+  
+    if (ordem === "menor") lista.sort((a,b) => a.preco-b.preco);
+    if (ordem === "maior") lista.sort((a,b) => b.preco-a.preco);
+    if (ordem === "nome") lista.sort((a,b) => a.nome.localeCompare(b.nome));
+  
+    $("produtos").innerHTML = "";
+    $("semResultados").hidden = lista.length > 0;
+  
+    const imagens = {
+      "Vôlei":"abertura-equipe.jpg",
+      "Vôlei de praia":"abertura-equipe.jpg",
+      "Basquete":"abertura-esportes.jpg",
+      "Futebol":"abertura-esportes.jpg",
+      "Academia":"abertura-esportes.jpg",
+      "Corrida":"abertura-esportes.jpg",
+      "Natação":"abertura-esportes.jpg",
+      "Ciclismo":"abertura-esportes.jpg",
+      "Handebol":"abertura-equipe.jpg",
+      "Tênis de mesa":"abertura-esportes.jpg"
+    };
+  
+    lista.forEach(p => {
+      const article = document.createElement("article");
+      article.className = "product";
+  
+      const img = document.createElement("img");
+      img.src = "images/" + imagens[p.cat];
+      img.alt = "Imagem ilustrativa: " + p.nome;
+      img.loading = "lazy";
+  
+      const h = document.createElement("h3");
+      h.textContent = p.nome;
+  
+      const cat = document.createElement("p");
+      cat.className = "cat";
+      cat.textContent = p.cat;
+  
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = "R$ " + p.preco.toFixed(2).replace(".", ",");
+  
+      const btn = document.createElement("button");
+      btn.className = "btn";
+      btn.textContent = textos[idiomaAtual].add;
+      btn.addEventListener("click", () => adicionar(p.index));
+  
+      article.append(img, h, cat, price, btn);
+      $("produtos").append(article);
+    });
+  }
+  
+  function adicionar(i) {
+    const p = produtos[i];
+    const item = carrinho.find(x => x.nome === p.nome);
+  
+    if (item) {
+      item.qtd++;
+    } else {
+      carrinho.push({...p, qtd:1});
+    }
+  
+    atualizarCarrinho();
+  }
+  
+  function atualizarCarrinho() {
+    const area = $("itensCarrinho");
+    const t = textos[idiomaAtual];
+  
+    area.innerHTML = "";
+  
+    let total = 0;
+    let qtd = 0;
+  
+    if (!carrinho.length) {
+      area.textContent = t.empty;
+    }
+  
+    carrinho.forEach((p, i) => {
+      total += p.preco * p.qtd;
+      qtd += p.qtd;
+  
+      const row = document.createElement("div");
+      row.className = "cart-item";
+  
+      const label = document.createElement("span");
+      label.textContent = `${p.nome} — ${p.qtd} unidade(s)`;
+  
+      const side = document.createElement("span");
+      side.textContent =
+        "R$ " + (p.preco * p.qtd).toFixed(2).replace(".", ",") + " ";
+  
+      const remove = document.createElement("button");
+      remove.textContent = t.remove;
+      remove.setAttribute("aria-label", t.remove + " " + p.nome);
+  
+      remove.addEventListener("click", () => {
+        carrinho.splice(i, 1);
+        atualizarCarrinho();
+      });
+  
+      side.append(remove);
+      row.append(label, side);
+      area.append(row);
+    });
+  
+    $("total").textContent = total.toFixed(2).replace(".", ",");
+    $("quantidade").textContent = qtd;
+  }
+  
+  function limparCarrinho() {
+    carrinho = [];
+    atualizarCarrinho();
+  }
+  
+  function finalizar() {
+    if (!carrinho.length) {
+      alert(textos[idiomaAtual].empty);
+      return;
+    }
+  
+    let msg = "Olá! Gostaria de fazer este pedido:\n";
+  
+    carrinho.forEach(p => {
+      msg += `- ${p.nome} (${p.qtd}x)\n`;
+    });
+  
+    const total = carrinho.reduce(
+      (s, p) => s + p.preco * p.qtd, 0
+    );
+  
+    msg += "Total: R$ " + total.toFixed(2);
+  
+    window.open(
+      "https://wa.me/554499881404?text=" + encodeURIComponent(msg),
+      "_blank"
+    );
+  }
+  
+  /* LEITOR DE VOZ */
+  function lerPagina() {
+    if (!("speechSynthesis" in window)) {
+      $("statusAcessibilidade").textContent =
+        "Leitura por voz indisponível neste navegador.";
+      return;
+    }
+  
+    pararLeitura();
+  
+    const fala = new SpeechSynthesisUtterance(
+      document.querySelector("main").innerText
+    );
+  
+    fala.lang = document.documentElement.lang;
+    speechSynthesis.speak(fala);
+  }
+  
+  function pararLeitura() {
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+    }
+  }
+  
+  /* TAMANHO DA FONTE */
+  function alterarFonte(valor) {
+    tamanhoFonte = Math.max(
+      12,
+      Math.min(28, tamanhoFonte + valor)
+    );
+  
+    document.documentElement.style.fontSize =
+      tamanhoFonte + "px";
+  }
+  
+  /* CONTRASTE, CONFORTO E MOVIMENTO */
+  function alternarClasse(classe, botao) {
+    document.body.classList.toggle(classe);
+  
+    botao.setAttribute(
+      "aria-pressed",
+      document.body.classList.contains(classe)
+    );
+  
+    $("statusAcessibilidade").textContent =
+      "Configuração de acessibilidade atualizada.";
+  }
+  
+  /* RESTAURAR CONFIGURAÇÕES */
+  function restaurar() {
+    document.body.classList.remove(
+      "high-contrast",
+      "comfort",
+      "reduce-motion"
+    );
+  
+    document.querySelectorAll(".tool[aria-pressed]").forEach(b => {
+      b.setAttribute("aria-pressed", "false");
+    });
+  
+    tamanhoFonte = 16;
+    document.documentElement.style.fontSize = "";
+  
+    $("statusAcessibilidade").textContent =
+      "Configurações restauradas.";
+  }
+  
+  /* EVENTOS */
+  $("idioma").addEventListener("change", e => {
+    mudarIdioma(e.target.value);
+  });
+  
+  $("entrarBtn").addEventListener("click", entrar);
+  
+  $("pesquisa").addEventListener("input", mostrarProdutos);
+  $("ordem").addEventListener("change", mostrarProdutos);
+  
+  document.querySelectorAll(".categories button").forEach(b => {
+    b.addEventListener("click", () => filtrar(b.dataset.cat, b));
+  });
+  
+  $("lerBtn").addEventListener("click", lerPagina);
+  $("pararBtn").addEventListener("click", pararLeitura);
+  
+  $("aumentarBtn").addEventListener("click", () => alterarFonte(1));
+  $("diminuirBtn").addEventListener("click", () => alterarFonte(-1));
+  
+  $("contrasteBtn").addEventListener("click", e =>
+    alternarClasse("high-contrast", e.currentTarget)
+  );
+  
+  $("confortoBtn").addEventListener("click", e =>
+    alternarClasse("comfort", e.currentTarget)
+  );
+  
+  $("movimentoBtn").addEventListener("click", e =>
+    alternarClasse("reduce-motion", e.currentTarget)
+  );
+  
+  $("restaurarBtn").addEventListener("click", restaurar);
+  $("limparBtn").addEventListener("click", limparCarrinho);
+  $("finalizarBtn").addEventListener("click", finalizar);
+  
+  /* ATALHOS DO TECLADO */
+  document.addEventListener("keydown", e => {
+    if (!e.altKey) return;
+  
+    const k = e.key.toLowerCase();
+  
+    if (k === "l") {
+      e.preventDefault();
+      lerPagina();
+    }
+  
+    if (k === "p") {
+      e.preventDefault();
+      pararLeitura();
+    }
+  
+    if (k === "c") {
+      e.preventDefault();
+      alternarClasse("high-contrast", $("contrasteBtn"));
+    }
+  
+    if (k === "arrowup") {
+      e.preventDefault();
+      alterarFonte(1);
+    }
+  
+    if (k === "arrowdown") {
+      e.preventDefault();
+      alterarFonte(-1);
+    }
+  
+    if (k === "m") {
+      e.preventDefault();
+      alternarClasse("comfort", $("confortoBtn"));
+    }
+  
+    if (k === "r") {
+      e.preventDefault();
+      alternarClasse("reduce-motion", $("movimentoBtn"));
+    }
+  
+    if (k === "0") {
+      e.preventDefault();
+      restaurar();
+    }
+  });
+  
+  /* INICIAR SITE */
+  mudarIdioma("pt");
+  mostrarProdutos();
+  atualizarCarrinho();
+  
