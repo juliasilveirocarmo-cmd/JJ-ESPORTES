@@ -523,4 +523,35 @@ const produtos = [
   mudarIdioma("pt");
   mostrarProdutos();
   atualizarCarrinho();
+
+  // ATALHOS DE ACESSIBILIDADE
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    window.speechSynthesis.cancel();
+  }
+
+  if (event.altKey && event.shiftKey) {
+    const tecla = event.key.toLowerCase();
+
+    if (tecla === "l") {
+      lerPagina();
+    }
+
+    if (tecla === "+") {
+      alterarFonte(1);
+    }
+
+    if (tecla === "-") {
+      alterarFonte(-1);
+    }
+
+    if (tecla === "c") {
+      alternarContraste();
+    }
+
+    if (tecla === "r") {
+      restaurarAcessibilidade();
+    }
+  }
+});
   
